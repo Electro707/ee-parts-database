@@ -296,10 +296,11 @@ class CLI:
         else:
             ipn_list = existing_ipn_list
 
+        to_ask = self.lang.get('enter_ipn')
         if len(ipn_list) != 0:
-            ipn_entered = questionary.autocomplete("Enter the IPN: ", choices=ipn_list).ask()
+            ipn_entered = questionary.autocomplete(to_ask, choices=ipn_list).ask()
         else:
-            ipn_entered = questionary.text("Enter the IPN: ").ask()
+            ipn_entered = questionary.text(to_ask).ask()
         if ipn_entered == '' or ipn_entered is None:
             return None
 
@@ -664,6 +665,7 @@ class CLI:
                 if self.printer.get_availability():
                     if questionary.confirm("Want to print IPN barcode?", auto_enter=False, default=True).ask():
                         self.printer.open()
+                        self.print("menu_print_export_barcode.print_waiting")
                         e7epd.label_making.print_barcodes(new_part['ipn'], self.printer)
                         self.printer.close()
             # todo: move this above print function. is here to test above function
@@ -1017,6 +1019,7 @@ class CLI:
 
         if direct_print:
             self.printer.open()
+            self.print("menu_print_export_barcode.print_waiting")
             e7epd.label_making.print_barcodes(ipn, self.printer)
             self.printer.close()
         else:

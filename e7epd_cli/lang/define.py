@@ -1,5 +1,5 @@
 """
-Auto generated using _gen_keys.py on 2026-09-24T04:50:01.009703+00:00
+Auto generated using _gen_keys.py on 2026-12-18T05:12:24.816868+00:00
 """
 from typing import Literal
 
@@ -54,6 +54,7 @@ PrintTexts = Literal[
     "menu_print_export_barcode.select_pdf_export",
     "menu_print_export_barcode.path_is_dir",
     "menu_print_export_barcode.ask_tape_w",
+    "menu_print_export_barcode.print_waiting",
     "menu_database_settings.print_selected",
     "menu_database_settings.what_to_do",
     "menu_database_settings.did_not_add_db",

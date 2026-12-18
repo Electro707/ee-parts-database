@@ -55,6 +55,9 @@ The documentation for this project can be found in [the project's readthedocs](h
 
 The documentation is for the latest released version. For the non-released master docs, see [here](https://e7epd.readthedocs.io/en/latest/).
 
+# Development Docs
+For development specific documentation, see [DEV.md](DEV.md)
+
 ## Database specification and Interface
 For more details as to how parts are stored in the database, see [database specification](https://e7epd.readthedocs.io/en/latest/database_spec.html)
 

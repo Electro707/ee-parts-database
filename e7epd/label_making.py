@@ -49,7 +49,7 @@ class PrinterObject:
         return True
 
     def __getattr__(self, name: str) -> Any:
-        return getattr(self.printer, name)
+        return getattr(self.p, name)
 
 
 def _make_barcode(data: str, **writter_options) -> bytes:
@@ -117,9 +117,7 @@ def print_barcodes(ipns: Union[List[str], str], printer: PrinterObject):
         ipns: A list of part numbers to print out
         printer: The printer object to use
     """
-    label_width = printer.get_tape_width_px()
-    # assuming 180SPI, for brother printers
-    label_width = (label_width / 180) * 25.4
+    label_width = printer.get_printhead_width_mm()
 
     if isinstance(ipns, str):
         ipns = [ipns]
@@ -129,7 +127,7 @@ def print_barcodes(ipns: Union[List[str], str], printer: PrinterObject):
         svgs = generate_barcode(ip, label_width)
         # if i == len(ipns)-1:
         #     end = True
-        printer.print_svg(svgs, False)
+        printer.print_svg(svgs, False, True)
         printer.wait_for_print()
 
 
@@ -140,7 +138,15 @@ if __name__ == "__main__":
 
     # testing if this file is ran directly
     logging.basicConfig(level=logging.DEBUG)
+
+    # p = pyPTouch.PTouch()
+    # p.open()
+    # w = p.get_printhead_width_mm()
+    # p.close()
+
     w = 12
+    print(f"W = {w}")
+
     data = ['RMCF0603FT10K0', 'abc']
     # data.append("SMALL")
     export_barcodes(data, w, 'test.pdf')

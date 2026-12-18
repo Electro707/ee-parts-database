@@ -56,14 +56,15 @@
     "unavailable": "Cannot make barcodes (due to \"{:s}\")",
     "choose_print_to": {
       "quest": "Choose whether you want to export to directly print",
-      "ptouch": "Print to PTouch",
+      "ptouch": "Print to PTouch (no auto eject)",
       "pdf": "Export to PDF"
     },
     "unable_ptouch": "Cannot directly print to printer, choosing export to pdf (due to \"{:s}\")",
     "unable_connect": "Unable to connect to a PTouch printer, reverting to export mode",
     "select_pdf_export": "Select the pdf export path and name",
     "path_is_dir": "Selected path is a folder",
-    "ask_tape_w": "What is the tape size in mm (printable area)? "
+    "ask_tape_w": "What is the tape size in mm (printable area)? ",
+    "print_waiting": "Printing...waiting for print to finish"
   },
   "menu_database_settings": {
     "print_selected": "Current selected database is: {:}",
