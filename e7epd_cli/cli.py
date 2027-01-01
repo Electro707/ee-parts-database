@@ -1343,7 +1343,7 @@ def import_order_csv(cli: CLI):
 
         # print(allParts)
 
-        existingPartsInp = cli.db.get_all_parts_by_keys(None, 'ipn')
+        existing_ipns = set(cli.db.get_all_parts_by_keys(None, 'ipn'))
 
         for part in allParts:
             addPart = questionary.confirm(f"Import {part['ipn']} - {part['comments']} QTY={part['stock']}?", True, auto_enter=False).unsafe_ask()
@@ -1352,9 +1352,11 @@ def import_order_csv(cli: CLI):
                 continue
 
             # check if we already imported this part, and if so prompt to add instead
-            if part['ipn'] in existingPartsInp:
+            # add_new_part stores identifiers in uppercase.
+            ipn = part['ipn'].upper()
+            if ipn in existing_ipns:
                 console.print(f"Part already exists in database, adding to stock")
-                cli.db.add_part_stock(part['ipn'], part['stock'])
+                cli.db.add_part_stock(ipn, part['stock'])
             else:
                 part_type = cli.choose_component_type()
                 part_to_save = {}
@@ -1371,6 +1373,7 @@ def import_order_csv(cli: CLI):
                         console.print("Did not add part")
                         return
                 cli.db.add_new_part(part_type, part_to_save)
+                existing_ipns.add(ipn)
             if printer:
                 if questionary.confirm("Want to print IPN barcode?", auto_enter=False, default=True).ask():
                     e7epd.label_making.print_barcodes([part['ipn']], printer)
